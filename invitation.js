@@ -6,7 +6,7 @@ const wedding = {
   provisional: true,
   events: [
     { time: '15:00', pin: '40.174338,44.442404', name: 'church' },
-    { time: '17:30', pin: '40.21591347,44.43566888', name: 'o2' }
+    { time: '17:30', pin: '40.2160722,44.4382854', name: 'o2' }
   ]
 };
 
@@ -17,8 +17,9 @@ const copy = {
     view: 'View agenda', title: 'Wedding agenda', close: 'Close agenda',
     provisional: 'Sample schedule · Times and venues may change.',
     ceremony: 'Ceremony', church: 'Holy Trinity Church',
-    churchAddress: 'Raffi Street, Malatia-Sebastia, Yerevan',
+    churchAddress: 'Svachyan Street, Malatia-Sebastia, Yerevan',
     reception: 'Reception', o2: 'O₂ Gardens Restaurant', o2Address: '2/8 Silikyan 13th Street, Yerevan',
+    mapName: 'On Google Maps as O2 Cafe and Bar',
     directions: 'Get directions', photos: 'Gallery', gallery: 'View the O₂ Gardens gallery',
     credit: 'Church photo by Serouj', language: 'Language',
     sound: 'Turn sound on', mute: 'Mute video', pause: 'Pause video', play: 'Play video',
@@ -30,8 +31,9 @@ const copy = {
     view: 'Դիտել ծրագիրը', title: 'Օրվա ծրագիրը', close: 'Փակել ծրագիրը',
     provisional: 'Ծրագրի օրինակ․ ժամերն ու վայրերը կարող են փոխվել։',
     ceremony: 'Պսակադրություն', church: 'Սուրբ Երրորդություն եկեղեցի',
-    churchAddress: 'Երևան, Մալաթիա-Սեբաստիա, Րաֆֆու փողոց',
+    churchAddress: 'Երևան, Մալաթիա-Սեբաստիա, Սվաճյան փողոց',
     reception: 'Հարսանյաց հանդես', o2: 'O₂ Gardens ռեստորան', o2Address: 'Երևան, Սիլիկյան 13-րդ փողոց, 2/8',
+    mapName: 'Google Քարտեզներում՝ O2 Cafe and Bar',
     directions: 'Ցույց տալ երթուղին', photos: 'Նկարներ', gallery: 'Դիտել O₂ Gardens-ի լուսանկարները',
     credit: 'Եկեղեցու լուսանկարը՝ Serouj', language: 'Լեզու',
     sound: 'Միացնել ձայնը', mute: 'Անջատել ձայնը', pause: 'Դադարեցնել տեսանյութը', play: 'Դիտել տեսանյութը',
