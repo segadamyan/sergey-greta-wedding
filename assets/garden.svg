@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 228" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b3b496"/><stop offset="1" stop-color="#495a40"/></linearGradient>
+    <path id="leaf" fill="currentColor" d="M0 0Q-25-31-2-74Q17-37 0 0"/>
+    <g id="sprig">
+      <path d="M0 0Q-6-75 7-122" stroke="currentColor" stroke-width="2"/>
+      <use href="#leaf" transform="translate(-1 -9) rotate(-45) scale(.66 .83)"/>
+      <use href="#leaf" transform="translate(-1 -17) rotate(45) scale(.62 .92)"/>
+      <use href="#leaf" transform="translate(-1 -40) rotate(-40) scale(.6 .87)"/>
+      <use href="#leaf" transform="translate(0 -51) rotate(44) scale(.57 .83)"/>
+      <use href="#leaf" transform="translate(1 -69) rotate(-34) scale(.6 .78)"/>
+      <use href="#leaf" transform="translate(3 -83) rotate(38) scale(.48 .66)"/>
+      <use href="#leaf" transform="translate(3 -91) rotate(10) scale(.61 .76)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h210v228H0z"/>
+  <circle cx="120" cy="63" r="36" fill="#e7d9ac" opacity=".7"/>
+  <g color="#6f805c"><use href="#sprig" transform="translate(87 193) rotate(-16) scale(.94)"/><use href="#sprig" transform="translate(125 205) rotate(17) scale(.92)"/></g>
+  <g stroke="#ffefd1" stroke-width="2" opacity=".92">
+    <path d="M34 191V103a71 71 0 0 1 142 0v88M77 192V130a28 28 0 0 1 56 0v62M105 32v160M34 105h142M105 32q-48 19-48 73v87M105 32q48 19 48 73v87M100 32l5-13 5 13"/>
+    <path d="M34 151h43m56 0h43"/>
+  </g>
+  <g color="#3f5c40"><use href="#sprig" transform="translate(31 208) rotate(-8) scale(1.19)"/><use href="#sprig" transform="translate(190 216) rotate(3) scale(1.12)"/></g>
+  <g color="#263f33"><use href="#sprig" transform="translate(0 239) rotate(30)"/><use href="#sprig" transform="translate(209 228) rotate(-27) scale(1.2)"/></g>
+</svg>
