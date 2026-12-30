@@ -15,8 +15,8 @@
     <link rel="icon" href="./assets/rings.svg" type="image/svg+xml">
     <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/first-frame.jpg" as="image">
-    <link rel="stylesheet" href="./invitation.css?v=film-2">
-    <script src="./invitation.js?v=film-2" defer></script>
+    <link rel="stylesheet" href="./invitation.css?v=agenda-3">
+    <script src="./invitation.js?v=agenda-3" defer></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,10 +28,6 @@
         <path d="M20 10c0 5.5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
       </symbol>
       <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="2.7"/></symbol>
-      <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.7v14.6L19 12Z" fill="currentColor"/></symbol>
-      <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM16 9.5l5 5m0-5-5 5"/></symbol>
-      <symbol id="audible" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/></symbol>
       <symbol id="cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
     </svg>
     <main class="invitation">
@@ -59,16 +55,6 @@
           </button>
         </div>
       </section>
-      <div class="player">
-        <button id="audio" type="button" class="round" aria-label="Turn sound on">
-          <svg aria-hidden="true"><use href="#muted"/></svg>
-        </button>
-        <button id="playback" type="button" class="round" aria-label="Play video">
-          <svg class="progress" viewBox="0 0 44 44" aria-hidden="true"><circle pathLength="100" cx="22" cy="22" r="21"/></svg>
-          <svg class="action" aria-hidden="true"><use href="#play"/></svg>
-        </button>
-      </div>
-      <span id="status" role="status" aria-live="polite"></span>
     </main>
     <dialog id="agenda" aria-labelledby="agenda-title" aria-describedby="provisional">
       <div class="panel">
@@ -82,10 +68,11 @@
           </button>
         </div>
         <div class="details" tabindex="0" role="region" aria-labelledby="agenda-title">
+          <p id="status" role="status"></p>
           <p id="provisional" data-copy="provisional">Sample schedule · Times and venues may change.</p>
           <article>
             <a class="picture" href="https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church,_Malatia-Sebastia,_Yerevan,_Armenia.jpg" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/holy-trinity.jpg" loading="lazy" decoding="async" width="2048" height="1536" alt="Holy Trinity Church, Yerevan">
+              <img src="./assets/holy-trinity.jpg" fetchpriority="low" decoding="async" width="2048" height="1536" alt="Holy Trinity Church, Yerevan">
             </a>
             <div class="event">
               <div class="event-line"><time class="event-time"></time><span data-copy="ceremony">Ceremony</span></div>

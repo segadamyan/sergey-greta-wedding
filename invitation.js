@@ -22,31 +22,26 @@ const copy = {
     mapName: 'On Google Maps as O2 Cafe and Bar',
     directions: 'Get directions', photos: 'Gallery', gallery: 'View the O₂ Gardens gallery',
     credit: 'Church photo by Serouj', language: 'Language',
-    sound: 'Turn sound on', mute: 'Mute video', pause: 'Pause video', play: 'Play video',
-    unavailable: 'The video could not play. Tap play to try again.'
+    unavailable: 'The video is unavailable. You can still view the agenda.'
   },
   hy: {
     invitation: 'Հարսանեկան հրավեր', sergey: 'Սերգեյ', and: 'և', greta: 'Գրետա',
     date: 'Շաբաթ, 11 սեպտեմբերի 2027 թ.', when: '11 սեպտեմբերի 2027 թ.',
     view: 'Դիտել ծրագիրը', title: 'Օրվա ծրագիրը', close: 'Փակել ծրագիրը',
-    provisional: 'Ծրագրի օրինակ․ ժամերն ու վայրերը կարող են փոխվել։',
+    provisional: 'Ժամերն ու վայրերը դեռ հաստատված չեն։',
     ceremony: 'Պսակադրություն', church: 'Սուրբ Երրորդություն եկեղեցի',
     churchAddress: 'Երևան, Մալաթիա-Սեբաստիա, Սվաճյան փողոց',
     reception: 'Հարսանյաց հանդես', o2: 'O₂ Gardens ռեստորան', o2Address: 'Երևան, Սիլիկյան 13-րդ փողոց, 2/8',
-    mapName: 'Google Քարտեզներում՝ O2 Cafe and Bar',
+    mapName: 'Google Maps-ում՝ O2 Cafe and Bar',
     directions: 'Ցույց տալ երթուղին', photos: 'Նկարներ', gallery: 'Դիտել O₂ Gardens-ի լուսանկարները',
     credit: 'Եկեղեցու լուսանկարը՝ Serouj', language: 'Լեզու',
-    sound: 'Միացնել ձայնը', mute: 'Անջատել ձայնը', pause: 'Դադարեցնել տեսանյութը', play: 'Դիտել տեսանյութը',
-    unavailable: 'Տեսանյութը չի նվագարկվում։ Կրկին փորձեք։'
+    unavailable: 'Տեսանյութը հասանելի չէ։ Կարող եք դիտել օրվա ծրագիրը։'
   }
 };
 
 const root = document.documentElement;
 const one = selector => document.querySelector(selector);
 const film = one('#film');
-const playback = one('#playback');
-const audio = one('#audio');
-const progress = one('.progress');
 const agenda = one('#agenda');
 const trigger = one('.agenda-trigger');
 const closeButton = one('.close');
@@ -65,15 +60,6 @@ stops.forEach((stop, index) => {
 });
 one('#provisional').hidden = !wedding.provisional;
 
-function updatePlayer() {
-  const paused = film.paused || film.ended;
-  playback.setAttribute('aria-label', paused ? words.play : words.pause);
-  playback.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
-  audio.setAttribute('aria-label', film.muted ? words.sound : words.mute);
-  audio.querySelector('use').setAttribute('href', film.muted ? '#muted' : '#audible');
-  if (status.textContent) status.textContent = words.unavailable;
-}
-
 function setLanguage(lang) {
   words = copy[lang];
   root.lang = lang;
@@ -91,7 +77,7 @@ function setLanguage(lang) {
     const name = words[wedding.events[index].name];
     stop.querySelector('.directions').setAttribute('aria-label', words.directions + ' · ' + name);
   });
-  updatePlayer();
+  if (status.textContent) status.textContent = words.unavailable;
 }
 
 let selected = navigator.language.startsWith('hy') ? 'hy' : 'en';
@@ -107,8 +93,22 @@ picker.addEventListener('click', event => {
   try { localStorage.setItem('sg-language', root.lang); } catch {}
 });
 
-// Only the overlay changes. The video stays mounted, with its playhead and mute state.
+// Start sound in the tap handler so mobile browsers recognise the user gesture.
+async function enableSound() {
+  if (film.error) film.load();
+  film.muted = false;
+  try {
+    await film.play();
+  } catch {
+    // Keep the moving background if the browser only allows silent playback.
+    film.muted = true;
+    try { await film.play(); }
+    catch { status.textContent = words.unavailable; }
+  }
+}
+
 trigger.addEventListener('click', () => {
+  enableSound();
   agenda.showModal();
   root.classList.add('agenda-visible');
   one('.details').scrollTop = 0;
@@ -143,7 +143,6 @@ function paint(time) {
     ctx.drawImage(film, 0, 0, wash.width, wash.height);
     lastPaint = time;
   }
-  if (!agenda.open && film.duration) progress.style.strokeDashoffset = 100 * (1 - time / film.duration);
 }
 function nextFrame(now, metadata) {
   paint(metadata.mediaTime);
@@ -153,19 +152,7 @@ if ('requestVideoFrameCallback' in film) film.requestVideoFrameCallback(nextFram
 else film.addEventListener('timeupdate', () => paint(film.currentTime));
 film.addEventListener('loadeddata', () => paint(film.currentTime));
 wide.addEventListener('change', () => { lastPaint = -1; paint(film.currentTime); });
-['play','pause','volumechange','ended','error'].forEach(name => film.addEventListener(name, updatePlayer));
 film.addEventListener('playing', () => { status.textContent = ''; });
-
-async function playFilm() {
-  if (film.error) film.load();
-  try { await film.play(); }
-  catch { status.textContent = words.unavailable; updatePlayer(); }
-}
-playback.addEventListener('click', () => film.paused ? playFilm() : film.pause());
-audio.addEventListener('click', () => {
-  film.muted = !film.muted;
-  if (!film.muted && film.paused) playFilm();
-});
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   film.autoplay = false;
   film.pause();
