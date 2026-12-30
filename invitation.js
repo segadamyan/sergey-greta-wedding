@@ -20,8 +20,7 @@ const copy = {
     churchAddress: 'Svachyan Street, Malatia-Sebastia, Yerevan',
     reception: 'Reception', o2: 'O₂ Gardens Restaurant', o2Address: '2/8 Silikyan 13th Street, Yerevan',
     mapName: 'On Google Maps as O2 Cafe and Bar',
-    directions: 'Get directions', photos: 'Gallery', gallery: 'View the O₂ Gardens gallery',
-    credit: 'Church photo by Serouj', language: 'Language',
+    directions: 'Get directions', gallery: 'View the O₂ Gardens gallery', language: 'Language',
     unavailable: 'The video is unavailable. You can still view the agenda.'
   },
   hy: {
@@ -33,8 +32,7 @@ const copy = {
     churchAddress: 'Երևան, Մալաթիա-Սեբաստիա, Սվաճյան փողոց',
     reception: 'Հարսանյաց հանդես', o2: 'O₂ Gardens ռեստորան', o2Address: 'Երևան, Սիլիկյան 13-րդ փողոց, 2/8',
     mapName: 'Google Maps-ում՝ O2 Cafe and Bar',
-    directions: 'Ցույց տալ երթուղին', photos: 'Նկարներ', gallery: 'Դիտել O₂ Gardens-ի լուսանկարները',
-    credit: 'Եկեղեցու լուսանկարը՝ Serouj', language: 'Լեզու',
+    directions: 'Ցույց տալ երթուղին', gallery: 'Դիտել O₂ Gardens-ի լուսանկարները', language: 'Լեզու',
     unavailable: 'Տեսանյութը հասանելի չէ։ Կարող եք դիտել օրվա ծրագիրը։'
   }
 };
@@ -52,6 +50,14 @@ const closeButton = one('.close');
 const status = one('#status');
 const picker = one('.languages');
 const gallery = one('.gallery');
+const receptionPhoto = gallery.querySelector('img');
+// If the venue's thumbnail service is unavailable, try its original photograph.
+function loadOriginalPhoto() {
+  const original = new URL(receptionPhoto.src).searchParams.get('url');
+  if (original) receptionPhoto.src = original;
+}
+receptionPhoto.addEventListener('error', loadOriginalPhoto, {once:true});
+if (receptionPhoto.complete && !receptionPhoto.naturalWidth) loadOriginalPhoto();
 const stops = document.querySelectorAll('article');
 let words = copy.en;
 
@@ -76,6 +82,7 @@ function setLanguage(lang) {
   closeButton.setAttribute('aria-label', words.close);
   gallery.href = 'https://o2gardensrestaurant.am/' + lang + '/';
   gallery.setAttribute('aria-label', words.gallery);
+  receptionPhoto.alt = words.o2;
   one('.picture img').alt = words.church;
   stops.forEach((stop, index) => {
     const name = words[wedding.events[index].name];
