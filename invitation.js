@@ -111,7 +111,6 @@ picker.addEventListener('click', event => {
 trigger.addEventListener('click', () => {
   agenda.showModal();
   root.classList.add('agenda-visible');
-  frameAboveAgenda();
   one('.details').scrollTop = 0;
 });
 closeButton.addEventListener('click', () => agenda.close());
@@ -123,41 +122,28 @@ agenda.addEventListener('close', () => {
   trigger.focus({preventScroll:true});
 });
 
-// Shot start, vertical crop on widescreens, and focal point in the portrait source.
+// The same widescreen crop is used on the invitation and under the agenda.
 const framing = [
-  [0,72,.58], [3.267,50,.43], [5.567,50,.61], [7.833,47,.46],
-  [12.5,29,.32], [16.067,30,.32], [18.9,44,.43], [20.167,49,.52],
-  [21.533,42,.42], [24.333,36,.34], [27.233,32,.38], [30.767,55,.46]
+  [0,72], [3.267,50], [5.567,50], [7.833,47], [12.5,29], [16.067,30],
+  [18.9,44], [20.167,49], [21.533,42], [24.333,36], [27.233,32], [30.767,55]
 ];
 const wash = one('#wash');
 const ctx = wash.getContext('2d', {alpha:false});
 const wide = matchMedia('(min-aspect-ratio: 1/1)');
 let shot = framing[0], lastPaint = -1;
-const panel = one('.panel');
-function frameAboveAgenda() {
-  if (!agenda.open) return;
-  const height = film.clientHeight;
-  const scaledHeight = Math.max(height, film.clientWidth * 16 / 9);
-  const focalPoint = scaledHeight * shot[2] - (scaledHeight - height) * shot[1] / 100;
-  const target = (height - panel.offsetHeight) * .5;
-  film.style.setProperty('--lift', Math.min(0, target - focalPoint) + 'px');
-}
-new ResizeObserver(frameAboveAgenda).observe(panel);
-window.addEventListener('resize', frameAboveAgenda);
 function paint(time) {
   let idx = framing.length - 1;
   while (idx > 0 && framing[idx][0] > time + 0.01) idx--;
   if (shot !== framing[idx]) {
     shot = framing[idx];
     root.style.setProperty('--focus-y', shot[1] + '%');
-    frameAboveAgenda();
   }
   if (ctx && wide.matches && film.readyState >= 2 && Math.abs(lastPaint - time) > .12) {
     // A small, blurred copy of the current frame extends its colors behind the lettering.
     ctx.drawImage(film, 0, 0, wash.width, wash.height);
     lastPaint = time;
   }
-  if (film.duration) progress.style.strokeDashoffset = 100 * (1 - time / film.duration);
+  if (!agenda.open && film.duration) progress.style.strokeDashoffset = 100 * (1 - time / film.duration);
 }
 function nextFrame(now, metadata) {
   paint(metadata.mediaTime);
