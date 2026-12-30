@@ -85,10 +85,8 @@ dialog::backdrop{background:transparent}
   color:#fffdf8;text-shadow:0 1px 5px #0009;
   --pad:clamp(22px,4.5vw,74px);
   padding:0 max(env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom);
-  animation:appear .44s cubic-bezier(.22,.7,.22,1) backwards;
 }
-@keyframes appear{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
-.panel-top{position:relative;text-align:center;padding:23px 69px 6px;flex-shrink:0}
+.panel-top{position:relative;text-align:center;padding:23px 69px 6px;flex-shrink:0;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}
 .close{position:absolute;right:24px;top:20px;background:#19191238}
 .close svg{width:23px;height:23px}
 .kicker{color:var(--gold);letter-spacing:.16em;font-size:12px}
@@ -179,6 +177,8 @@ html:lang(hy) .gallery>span{font-size:11px}
   .shade{transition:opacity .32s ease}
   .agenda-visible .shade{opacity:.22}
   .cover,header{transition:opacity .16s ease}
+  .agenda-closing .shade,.agenda-closing header{opacity:1}
+  .agenda-closing .cover{opacity:1;transition-delay:.16s}
   header{top:max(16px,env(safe-area-inset-top))}
   .monogram{transform:scale(.87);transform-origin:top left}
   .cover{width:100%;align-items:end}
@@ -233,6 +233,14 @@ html:lang(hy) .gallery>span{font-size:11px}
   h2,html:lang(hy) h2{font-size:24px;margin-top:3px}
   #provisional{padding-bottom:10px}
   .picture{max-width:115px}
+}
+@media (max-width:799px), (pointer:coarse) {
+  .panel-top{padding-top:20px;cursor:grab}
+  .panel-top:active{cursor:grabbing}
+  .panel-top::before{
+    content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:40px;height:4px;border-radius:4px;background:rgba(255,250,240,.63);
+  }
 }
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}

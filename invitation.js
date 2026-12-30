@@ -43,6 +43,10 @@ const root = document.documentElement;
 const one = selector => document.querySelector(selector);
 const film = one('#film');
 const agenda = one('#agenda');
+const panel = one('.panel');
+const panelTop = one('.panel-top');
+const details = one('.details');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const trigger = one('.agenda-trigger');
 const closeButton = one('.close');
 const status = one('#status');
@@ -107,20 +111,120 @@ async function enableSound() {
   }
 }
 
+const belowScreen = 'translate3d(0,100%,0)';
+let motion, drag, closing = false;
+
+// Keep the modal open until the sheet has finished sliding offscreen.
+function slide(from, to, duration, finish) {
+  motion?.cancel();
+  panel.style.transform = '';
+  if (reducedMotion.matches || !panel.animate) {
+    finish?.();
+    return;
+  }
+  const animation = panel.animate([{transform:from}, {transform:to}], {
+    duration, easing:'cubic-bezier(.22,.7,.22,1)', fill:'both'
+  });
+  motion = animation;
+  animation.onfinish = () => {
+    if (motion !== animation) return;
+    motion = null;
+    animation.cancel();
+    finish?.();
+  };
+}
+
+function dismissAgenda() {
+  if (!agenda.open || closing) return;
+  closing = true;
+  drag = null;
+  const bounds = panel.getBoundingClientRect();
+  const remaining = (agenda.getBoundingClientRect().bottom - bounds.top) / bounds.height;
+  root.classList.add('agenda-closing');
+  slide(getComputedStyle(panel).transform, belowScreen, Math.max(140, 440 * remaining), () => agenda.close());
+}
+
 trigger.addEventListener('click', () => {
   enableSound();
+  closing = false;
   agenda.showModal();
   root.classList.add('agenda-visible');
-  one('.details').scrollTop = 0;
+  details.scrollTop = 0;
+  slide(belowScreen, 'none', 440);
 });
-closeButton.addEventListener('click', () => agenda.close());
+closeButton.addEventListener('click', dismissAgenda);
+agenda.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissAgenda();
+});
 agenda.addEventListener('click', event => {
-  if (event.target === agenda) agenda.close();
+  if (event.target === agenda) dismissAgenda();
 });
 agenda.addEventListener('close', () => {
-  root.classList.remove('agenda-visible');
+  root.classList.remove('agenda-visible', 'agenda-closing');
   trigger.focus({preventScroll:true});
 });
+
+function startDrag(point) {
+  if (closing) return;
+  drag = {x:point.clientX, y:point.clientY, start:performance.now(), distance:0};
+}
+
+function moveDrag(point, event) {
+  if (!drag) return;
+  const dy = point.clientY - drag.y;
+  if (drag.offset === undefined) {
+    const dx = Math.abs(point.clientX - drag.x);
+    if (Math.max(dx, Math.abs(dy)) < 7) return;
+    // Give sideways gestures and upward scrolling to the browser.
+    if (dy <= dx || !event.cancelable) { drag = null; return; }
+    drag.offset = panel.getBoundingClientRect().bottom - agenda.getBoundingClientRect().bottom;
+    motion?.cancel();
+  }
+  if (event.cancelable) event.preventDefault();
+  drag.distance = Math.max(0, dy);
+  panel.style.transform = 'translate3d(0,' + (drag.offset + drag.distance) + 'px,0)';
+}
+
+function endDrag(event) {
+  const pull = drag;
+  drag = null;
+  if (pull?.offset === undefined) return;
+  if (event?.cancelable) event.preventDefault();
+  const flick = pull.distance >= 42 && pull.distance > (performance.now() - pull.start) * .5;
+  const farEnough = pull.distance >= Math.min(110, panel.offsetHeight * .2);
+  if (event && !event.type.endsWith('cancel') && (flick || farEnough)) {
+    dismissAgenda();
+  } else {
+    slide(panel.style.transform, 'none', 250);
+  }
+}
+
+// A swipe that starts in a scrolled list belongs to the list for its whole duration.
+agenda.addEventListener('touchstart', event => {
+  if (event.touches.length !== 1) { endDrag(); return; }
+  if (details.contains(event.target) && details.scrollTop > 1) return;
+  startDrag(event.touches[0]);
+}, {passive:true});
+agenda.addEventListener('touchmove', event => moveDrag(event.touches[0], event), {passive:false});
+agenda.addEventListener('touchend', endDrag, {passive:false});
+agenda.addEventListener('touchcancel', endDrag);
+
+// Let a mouse or stylus pull the same handle in compact layouts.
+panelTop.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'touch' || event.button !== 0 || closeButton.contains(event.target)) return;
+  if (getComputedStyle(panelTop, '::before').content === 'none') return;
+  panelTop.setPointerCapture(event.pointerId);
+  startDrag(event);
+});
+panelTop.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'touch' && panelTop.hasPointerCapture(event.pointerId)) moveDrag(event, event);
+});
+for (const type of ['pointerup', 'pointercancel']) {
+  panelTop.addEventListener(type, event => {
+    if (event.pointerType !== 'touch' && panelTop.hasPointerCapture(event.pointerId)) endDrag(event);
+  });
+}
 
 // The same widescreen crop is used on the invitation and under the agenda.
 const framing = [
@@ -153,7 +257,7 @@ else film.addEventListener('timeupdate', () => paint(film.currentTime));
 film.addEventListener('loadeddata', () => paint(film.currentTime));
 wide.addEventListener('change', () => { lastPaint = -1; paint(film.currentTime); });
 film.addEventListener('playing', () => { status.textContent = ''; });
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (reducedMotion.matches) {
   film.autoplay = false;
   film.pause();
 }
