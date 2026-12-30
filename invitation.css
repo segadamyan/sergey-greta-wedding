@@ -86,14 +86,13 @@ dialog::backdrop{background:transparent}
   --pad:clamp(22px,4.5vw,74px);
   padding:0 max(env(safe-area-inset-right),env(safe-area-inset-left)) env(safe-area-inset-bottom);
 }
-.panel-top{position:relative;text-align:center;padding:23px 69px 6px;flex-shrink:0;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}
+.panel-top{position:relative;text-align:center;padding:23px 69px 18px;flex-shrink:0;touch-action:pinch-zoom;-webkit-user-select:none;user-select:none}
 .close{position:absolute;right:24px;top:20px;background:#19191238}
 .close svg{width:23px;height:23px}
 .kicker{color:var(--gold);letter-spacing:.16em;font-size:12px}
 h2{font:500 clamp(39px,3.6vw,54px)/1.07 var(--serif);letter-spacing:-.03em;margin-top:6px}
 .details{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#fff4 transparent;padding:2px var(--pad) 0}
 .details:focus-visible{outline-offset:-2px}
-#provisional{font-size:14px;text-align:center;text-wrap:balance;padding-bottom:18px}
 article{display:flex;align-items:center;gap:clamp(16px,2vw,28px);border-top:1px solid #fff5;padding:20px 0}
 .picture{position:relative;overflow:hidden;border-radius:13px;display:block;width:27%;flex:none;aspect-ratio:1/1.06;background:#495445;max-width:152px}
 .picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transition:transform .35s}
@@ -127,12 +126,11 @@ html:lang(hy) .event-line{letter-spacing:.035em;font-size:12px}
 }
 @media (min-width:800px) {
   .details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,96px);width:100%;max-width:1440px;margin:0 auto}
-  #provisional{grid-column:1/-1}
   article{align-items:flex-start}
   .picture{align-self:center}
 }
 @media (min-width:800px) and (orientation:landscape) and (min-height:620px){
-  .agenda-visible .cover{opacity:1;bottom:min(72%,335px)}
+  .agenda-visible .cover{opacity:1;bottom:min(72%,308px)}
   .agenda-visible .dedication{padding:0}
   .agenda-visible .eyebrow,.agenda-visible .agenda-trigger,.agenda-visible .kicker{display:none}
   .agenda-visible h1{font-size:min(6.3vw,10vh);margin:0 0 16px;line-height:1.1}
@@ -149,13 +147,12 @@ html:lang(hy) .event-line{letter-spacing:.035em;font-size:12px}
 }
 @media (max-width:799px){
   .panel{max-height:70%;--pad:clamp(19px,5vw,34px);border-radius:24px 24px 0 0}
-  .panel-top{padding:19px 60px 6px}
+  .panel-top{padding:19px 60px 14px}
   .close{right:12px;top:16px}
   h2{font-size:clamp(31px,9.1vw,46px)}
   html:lang(hy) h2{font-size:clamp(23px,6.3vw,36px)}
   h3{font-size:clamp(24px,6.45vw,35px)}
   html:lang(hy) h3{font-size:clamp(18px,4.8vw,27px)}
-  #provisional{font-size:13px;padding-bottom:12px}
   article{gap:15px;padding:15px 0}
   .event-line,html:lang(hy) .event-line{font-size:11px;gap:7px}
   .event-time{font-size:18px}
@@ -202,9 +199,8 @@ html:lang(hy) .event-line{letter-spacing:.035em;font-size:12px}
 }
 @media (max-height:760px) and (orientation:portrait) {
   .panel{max-height:72%}
-  .panel-top{padding-top:13px;padding-bottom:3px}
+  .panel-top{padding-top:13px;padding-bottom:10px}
   .close{top:12px}
-  #provisional{padding-bottom:8px}
   article{padding:10px 0}
   h3{margin:5px 0}
   .directions{margin-top:1px}
@@ -222,10 +218,9 @@ html:lang(hy) .event-line{letter-spacing:.035em;font-size:12px}
   .agenda-trigger{font-size:13px;min-height:44px;padding:8px 21px}
   .dedication time{font-size:14px}
   .panel{--pad:16px;max-height:80%}
-  .panel-top{padding-top:11px;padding-bottom:5px}
+  .panel-top{padding-top:11px;padding-bottom:9px}
   .close{top:8px}
   h2,html:lang(hy) h2{font-size:24px;margin-top:3px}
-  #provisional{padding-bottom:10px}
   .picture{max-width:115px}
 }
 @media (max-width:799px), (pointer:coarse) {

@@ -3,7 +3,6 @@
 // Change the schedule in one place for both languages.
 const wedding = {
   date: '2027-09-11',
-  provisional: true,
   events: [
     { time: '15:00', pin: '40.174338,44.442404', name: 'church' },
     { time: '17:30', pin: '40.2160722,44.4382854', name: 'o2' }
@@ -15,7 +14,6 @@ const copy = {
     invitation: 'The wedding of', sergey: 'Sergey', and: '&', greta: 'Greta',
     date: 'Saturday, 11 September 2027', when: '11 September 2027',
     view: 'View agenda', title: 'Wedding agenda', close: 'Close agenda',
-    provisional: 'Sample schedule · Times and venues may change.',
     ceremony: 'Ceremony', church: 'Holy Trinity Church',
     churchAddress: 'Svachyan Street, Malatia-Sebastia, Yerevan',
     reception: 'Reception', o2: 'O₂ Gardens Restaurant', o2Address: '2/8 Silikyan 13th Street, Yerevan',
@@ -27,7 +25,6 @@ const copy = {
     invitation: 'Հարսանեկան հրավեր', sergey: 'Սերգեյ', and: 'և', greta: 'Գրետա',
     date: 'Շաբաթ, 11 սեպտեմբերի 2027 թ.', when: '11 սեպտեմբերի 2027 թ.',
     view: 'Դիտել ծրագիրը', title: 'Օրվա ծրագիրը', close: 'Փակել ծրագիրը',
-    provisional: 'Ժամերն ու վայրերը դեռ հաստատված չեն։',
     ceremony: 'Պսակադրություն', church: 'Սուրբ Երրորդություն եկեղեցի',
     churchAddress: 'Երևան, Մալաթիա-Սեբաստիա, Սվաճյան փողոց',
     reception: 'Հարսանյաց հանդես', o2: 'O₂ Gardens ռեստորան', o2Address: 'Երևան, Սիլիկյան 13-րդ փողոց, 2/8',
@@ -68,7 +65,6 @@ stops.forEach((stop, index) => {
   time.textContent = event.time;
   stop.querySelector('.directions').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(event.pin);
 });
-one('#provisional').hidden = !wedding.provisional;
 
 function setLanguage(lang) {
   words = copy[lang];
